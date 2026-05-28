@@ -20,12 +20,10 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 
 ## 2. Requerimientos Funcionales (RF)
 
-### 📋 Requerimientos Funcionales
-
-| ID | Requerimiento | 
+| ID | Requerimiento | Descripción |
 | :--- | :--- | :--- |
-| **[RF01](https://github.com/jefer02/LobbyLink_backend/issues/3#issue-4537102096)** | 
-| **[RF02](https://github.com/jefer02/LobbyLink_backend/issues/4#issue-4537138174)** | 
+| **[RF01]()** |  |
+| **[RF02]()** | Crear Lobby | El usuario autenticado debe poder crear un lobby indicando: título, videojuego, fecha/hora, cupos máximos y enlace de comunicación privado. |
 | **[RF03]()** | Listar y Filtrar | El sistema debe devolver una lista de lobbies activos. Debe permitir al cliente filtrar los resultados por el nombre del videojuego. |
 | **[RF04]()** | Unirse a Lobby | Un usuario debe poder unirse a un lobby si y solo si el estado actual es `PUBLISHED` y existen cupos disponibles. |
 | **[RF05]()** | Privacidad de Enlaces | El enlace privado de un lobby solo debe ser devuelto en la respuesta HTTP si el usuario que realiza la petición es el creador o un participante debidamente inscrito en esa sala. |
@@ -34,7 +32,6 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 | **[RF08]()** | Notificaciones In-App | Registro en base de datos de alertas simples (ej. "Tu lobby ha sido cancelado"). |
 | **[RF09]()** | Actualizar Perfil | Endpoint para permitir la modificación del gamertag del usuario. |
 | **[RF10]()** | Abandonar Lobby | Permitir a un participante retirarse de una partida y liberar su cupo en el sistema de forma dinámica, revirtiendo el estado a `PUBLISHED` si la sala estaba llena. |
-
 ---
 
 ## 3. Requerimientos No Funcionales y Restricciones Tecnológicas
