@@ -1,4 +1,4 @@
-
+1. Descripción General de la Aplicación y Alcance
 
 LobbyLink es una plataforma backend (API REST) diseñada para conectar a jugadores de videojuegos mediante la creación, búsqueda y gestión de "salas de espera" (lobbies) virtuales. El sistema soluciona el problema de la fragmentación en la búsqueda de compañeros de equipo, ofreciendo un espacio centralizado donde los usuarios pueden organizar partidas de forma estructurada y segura.
 
