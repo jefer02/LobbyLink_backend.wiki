@@ -18,7 +18,7 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 
 ---
 
-## 2. Requerimientos Funcionales (RF)
+## 2. Requerimientos Funcionales 
 
 | ID | Requerimiento |
 | :--- | :--- |
@@ -54,16 +54,15 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 
 | ID | Historia de Usuario |
 | :--- | :--- |
-| **HU01** | Como usuario nuevo, quiero registrarme con mi email y contraseña, para poder acceder a la plataforma. |
-| **HU02** | Como jugador, quiero iniciar sesión y obtener mi token de acceso, para realizar operaciones seguras. |
-| **HU03** | Como creador, quiero publicar un lobby indicando el juego, fecha y cupos, para reclutar compañeros de equipo. |
-| **HU04** | Como jugador, quiero ver la lista de lobbies disponibles y buscar por videojuego, para encontrar una partida de mi interés. |
-| **HU05** | Como jugador, quiero unirme a un lobby que tenga cupos disponibles, para asegurar mi participación en la partida. |
-| **HU06** | Como participante inscrito, quiero poder ver el enlace oculto de Discord del lobby, para comunicarme por voz/texto con el resto del equipo. |
-| **HU07** | Como participante inscrito, quiero abandonar un lobby al que me uní, para liberar mi cupo si ya no puedo jugar. |
-| **HU08** | Como creador del lobby, quiero cancelar la sala que creé, para notificar que la sesión de juego ya no se llevará a cabo. |
-| **HU09** | Como creador del lobby, quiero marcar la partida como completada, para dar por finalizado el ciclo exitoso del lobby. |
-
+| **[HU01]()** | Registro como usuario nuevo |
+| **[HU02]()** | Iniciar sesión y obtener token |
+| **[HU03]()** | Publicar un lobby con datos |
+| **[HU04]()** | Ver y buscar en la lista de lobbies |
+| **[HU05]()** | Unirse a un lobby con cupos |
+| **[HU06]()** | Ver el enlace oculto de Discord |
+| **[HU07]()** | Abandonar un lobby inscrito |
+| **[HU08]()** | Cancelar mi propia sala |
+| **[HU09]()** | Marcar partida como completada |
 ---
 
 ## 5. Casos de Uso Estructurales
