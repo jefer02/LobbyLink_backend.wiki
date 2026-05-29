@@ -34,7 +34,7 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 | **[RF10](https://github.com/jefer02/LobbyLink_backend/issues/13#issue-4537203723)** | Abandonar Lobby |
 ---
 
-## 3. Requerimientos No Funcionales y Restricciones Tecnológicas
+## Requerimientos No Funcionales y Restricciones Tecnológicas
 
 
 
