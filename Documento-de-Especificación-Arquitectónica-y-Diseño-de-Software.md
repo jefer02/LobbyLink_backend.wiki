@@ -3,7 +3,7 @@
 
 ---
 
-## 1. Descripción General de la Aplicación y Alcance
+##  Descripción General de la Aplicación y Alcance
 
 LobbyLink es una plataforma backend (API REST) diseñada para conectar a jugadores de videojuegos mediante la creación, búsqueda y gestión de "salas de espera" (lobbies) virtuales. El sistema soluciona el problema de la fragmentación en la búsqueda de compañeros de equipo, ofreciendo un espacio centralizado donde los usuarios pueden organizar partidas de forma estructurada y segura.
 
@@ -18,7 +18,7 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 
 ---
 
-## 2. Requerimientos Funcionales 
+##  Requerimientos Funcionales 
 
 | ID | Requerimiento |
 | :--- | :--- |
@@ -50,7 +50,7 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 | **[RNF08](https://github.com/jefer02/LobbyLink_backend/issues/21#issue-4537303778)** | Performance e Indexación |
 ---
 
-## 4. Historias de Usuario Principales
+##  Historias de Usuario Principales
 
 | ID | Historia de Usuario |
 | :--- | :--- |
@@ -65,7 +65,7 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 | **[HU09]()** | Marcar partida como completada |
 ---
 
-## 5. Casos de Uso Estructurales
+##  Casos de Uso Estructurales
 
 ### Caso de Uso 1: Crear Lobby
 * **Actor:** Usuario Autenticado.
