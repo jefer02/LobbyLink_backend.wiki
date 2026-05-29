@@ -25,28 +25,29 @@ El alcance actual se centra estrictamente en el flujo central de emparejamiento 
 | **[RF01](https://github.com/jefer02/LobbyLink_backend/issues/3#issue-4537102096)** | Registro y Autenticación |
 | **[RF02](https://github.com/jefer02/LobbyLink_backend/issues/4#issue-4537138174)** | Crear Lobby |
 | **[RF03](https://github.com/jefer02/LobbyLink_backend/issues/5#issue-4537184628)** | Listar y Filtrar |
-| **[RF04]()** | Unirse a Lobby |
-| **[RF05]()** | Privacidad de Enlaces |
-| **[RF06]()** | Cancelar Lobby |
-| **[RF07]()** | Gestión de Estados |
-| **[RF08]()** | Notificaciones In-App |
-| **[RF09]()** | Actualizar Perfil |
-| **[RF10]()** | Abandonar Lobby |
+| **[RF04](https://github.com/jefer02/LobbyLink_backend/issues/7#issue-4537192516)** | Unirse a Lobby |
+| **[RF05](https://github.com/jefer02/LobbyLink_backend/issues/7#issue-4537192516)** | Privacidad de Enlaces |
+| **[RF06](https://github.com/jefer02/LobbyLink_backend/issues/9#issue-4537196717)** | Cancelar Lobby |
+| **[RF07](https://github.com/jefer02/LobbyLink_backend/issues/10#issue-4537199411)** | Gestión de Estados |
+| **[RF08](https://github.com/jefer02/LobbyLink_backend/issues/11#issue-4537201209)** | Notificaciones In-App |
+| **[RF09](https://github.com/jefer02/LobbyLink_backend/issues/12#issue-4537202113)** | Actualizar Perfil |
+| **[RF10](https://github.com/jefer02/LobbyLink_backend/issues/13#issue-4537203723)** | Abandonar Lobby |
 ---
 
 ## 3. Requerimientos No Funcionales y Restricciones Tecnológicas
 
-| ID | Restricción / Arquitectura | Descripción |
-| :--- | :--- | :--- |
-| **RNF01** | Backend | Desarrollo exclusivo en lenguaje Java utilizando el framework Spring Boot. |
-| **RNF02** | Base de Datos | Persistencia obligatoria en un motor MongoDB (NoSQL), utilizando Spring Data MongoDB para la abstracción de datos. |
-| **RNF03** | Arquitectura Clean | El código debe estructurarse en capas separadas para garantizar mantenibilidad y escalabilidad (Controllers, Services, Repositories, Models, DTOs). |
-| **RNF04** | Seguridad y Cifrado | Las contraseñas deben cifrarse en la base de datos utilizando el algoritmo BCrypt. Todas las rutas de la API (exceptuando login/registro) deben requerir autorización mediante JWT. |
-| **RNF05** | Documentación API | La API debe contar con documentación interactiva y automática utilizando la especificación OpenAPI (springdoc-openapi-ui). |
-| **RNF06** | Validación de Datos | Uso de la librería de validación de Spring (`@NotBlank`, `@Min`, etc.) en los DTOs. Implementación de múltiples DTOs para respetar la privacidad (RF05). |
-| **RNF07** | Manejo Global de Excepciones | Implementación de un patrón `@ControllerAdvice` para capturar excepciones a nivel global y devolver respuestas JSON estructuradas ante errores HTTP. |
-| **RNF08** | Performance e Indexación | Tiempo de respuesta < 300ms para las operaciones principales. Creación de índices compuestos en la colección de lobbies en los campos `videojuego` y `estado`. |
 
+
+| ID | Restricción / Arquitectura |
+| :--- | :--- |
+| **[RNF01](https://github.com/jefer02/LobbyLink_backend/issues/14#issue-4537227965)** | Backend |
+| **[RNF02](https://github.com/jefer02/LobbyLink_backend/issues/15#issue-4537246007)** | Base de Datos |
+| **[RNF03](https://github.com/jefer02/LobbyLink_backend/issues/16#issue-4537250362)** | Arquitectura Clean |
+| **[RNF04](https://github.com/jefer02/LobbyLink_backend/issues/17#issue-4537253705)** | Seguridad y Cifrado |
+| **[RNF05](https://github.com/jefer02/LobbyLink_backend/issues/18#issue-4537257664)** | Documentación API |
+| **[RNF06](https://github.com/jefer02/LobbyLink_backend/issues/19#issue-4537262397)** | Validación de Datos |
+| **[RNF07](https://github.com/jefer02/LobbyLink_backend/issues/20#issue-4537301471)** | Manejo Global de Excepciones |
+| **[RNF08](https://github.com/jefer02/LobbyLink_backend/issues/21#issue-4537303778)** | Performance e Indexación |
 ---
 
 ## 4. Historias de Usuario Principales
