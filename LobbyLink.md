@@ -182,12 +182,12 @@ ID | Historia de Usuario | Prioridad
 ### Vista funcional
 <img width="1508" height="827" alt="Captura de pantalla 2026-06-02 233443" src="https://github.com/user-attachments/assets/77b4b64c-5b8e-476e-94a7-c5eee22dd367" />
 
-###Vista Lógica
+### Vista Lógica
 <img width="1489" height="807" alt="Captura de pantalla 2026-06-02 233652" src="https://github.com/user-attachments/assets/38df0057-b750-4677-8ba2-08c54658e2fe" />
 
-###Vista de desarrollo
+### Vista de desarrollo
 <img width="4469" height="1256" alt="Vista de desarrollo " src="https://github.com/user-attachments/assets/df944fa1-8c05-4186-8854-bd06b8e18c7a" />
 
-###Vista de despliegue
+### Vista de despliegue
 <img width="1137" height="754" alt="Captura de pantalla 2026-06-02 233907" src="https://github.com/user-attachments/assets/4b17f574-8520-4ee3-a8f8-bbf5481d82c2" />
 
