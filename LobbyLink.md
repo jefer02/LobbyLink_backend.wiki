@@ -38,7 +38,7 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 | **[RF11](https://github.com/jefer02/LobbyLink_backend/issues/22#issue-4577099288)** | Gestión de Videojuegos |
 | **[RF12](https://github.com/jefer02/LobbyLink_backend/issues/23#issue-4577102017)** | Participaciones |
 | **[RF13](https://github.com/jefer02/LobbyLink_backend/issues/24#issue-4577104971)** | Invitaciones |
-| **[RF14]((Equipos): Un lobby podrá contener equipos y los participantes podrán ser asignados a ellos)** | Equipos |
+| **[RF14](https://github.com/jefer02/LobbyLink_backend/issues/25#issue-4577107095)** | Equipos |
 ---
 
 
