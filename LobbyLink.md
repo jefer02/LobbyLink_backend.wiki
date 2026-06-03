@@ -35,7 +35,12 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 | **[RF08](https://github.com/jefer02/LobbyLink_backend/issues/11#issue-4537201209)** | Notificaciones In-App |
 | **[RF09](https://github.com/jefer02/LobbyLink_backend/issues/12#issue-4537202113)** | Actualizar Perfil |
 | **[RF10](https://github.com/jefer02/LobbyLink_backend/issues/13#issue-4537203723)** | Abandonar Lobby |
+| **[RF11](https://github.com/jefer02/LobbyLink_backend/issues/22#issue-4577099288)** | Gestión de Videojuegos |
+| **[RF12](https://github.com/jefer02/LobbyLink_backend/issues/23#issue-4577102017)** | Participaciones |
+| **[RF13](https://github.com/jefer02/LobbyLink_backend/issues/24#issue-4577104971)** | Invitaciones |
+| **[RF14]()** | Equipos |
 ---
+
 
 ## Requerimientos No Funcionales y Restricciones Tecnológicas
 
