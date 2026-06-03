@@ -18,7 +18,7 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 - **Administración de Lobbies:** Capacidad de crear, visualizar, filtrar, cancelar y finalizar salas de juego.
 - **Coordinación de Equipos:** Mecanismo que permite a los usuarios inscribirse en salas activas y acceder a canales de comunicación privados (ej. enlaces de Discord), los cuales se mantienen ocultos para usuarios no participantes.
 
-El alcance actual se centra estrictamente en el flujo central de emparejamiento manual (Matchmaking) y la arquitectura de datos, garantizando alta cohesión y bajo acoplamiento.
+
 ---
 
 ##  Requerimientos Funcionales 
