@@ -63,20 +63,20 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 
 ID | Historia de Usuario | Prioridad
 -- | -- | --
-**[HU01]()**  | Registro de nuevo usuario | Alta
-**[HU01]  | Inicio de sesión y obtención de token JWT | Alta
-**[HU01]  | Publicar un nuevo lobby | Alta
-**[HU01] | Listar y filtrar lobbies disponibles | Alta
-**[HU01] | Unirse a un lobby | Alta
-**[HU01]  | Ver enlace privado del lobby | Alta
-**[HU01]  | Abandonar un lobby | Media
-**[HU01]  | Cancelar un lobby (creador) | Alta
-**[HU01] | Marcar lobby como completado (creador) | Media
-**[HU01]  | Actualizar perfil de usuario (gamertag) | Baja
-**[HU01]  | Consultar notificaciones in-app | Baja
-**[HU01]  | Gestionar catálogo de videojuegos | Media
-**[HU01]  | Enviar invitación a lobby | Media
-**[HU01]  | Gestionar participaciones y equipos | Media
+**[HU01](https://github.com/jefer02/LobbyLink_backend/issues/26#issue-4577183752)**  | Registro de nuevo usuario | Alta
+**[HU02](https://github.com/jefer02/LobbyLink_backend/issues/27#issue-4577186458)** | Inicio de sesión y obtención de token JWT | Alta
+**[HU03](https://github.com/jefer02/LobbyLink_backend/issues/28#issue-4577193677)** | Publicar un nuevo lobby | Alta
+**[HU04](https://github.com/jefer02/LobbyLink_backend/issues/29#issue-4577198556)** | Listar y filtrar lobbies disponibles | Alta
+**[HU05](https://github.com/jefer02/LobbyLink_backend/issues/30#issue-4577201143)**| Unirse a un lobby | Alta
+**[HU06](https://github.com/jefer02/LobbyLink_backend/issues/31#issue-4577204382)**  | Ver enlace privado del lobby | Alta
+**[HU07](https://github.com/jefer02/LobbyLink_backend/issues/32#issue-4577206749)**  | Abandonar un lobby | Media
+**[HU08](https://github.com/jefer02/LobbyLink_backend/issues/33#issue-4577208916)**  | Cancelar un lobby (creador) | Alta
+**[HU09](https://github.com/jefer02/LobbyLink_backend/issues/34#issue-4577211553)** | Marcar lobby como completado (creador) | Media
+**[HU10](https://github.com/jefer02/LobbyLink_backend/issues/35#issue-4577215226)** | Actualizar perfil de usuario (gamertag) | Baja
+**[HU11](https://github.com/jefer02/LobbyLink_backend/issues/36#issue-4577219083)**  | Consultar notificaciones in-app | Baja
+**[HU12](https://github.com/jefer02/LobbyLink_backend/issues/37#issue-4577221403)**  | Gestionar catálogo de videojuegos | Media
+**[HU13](https://github.com/jefer02/LobbyLink_backend/issues/38#issue-4577223893)**  | Enviar invitación a lobby | Media
+**[HU14](https://github.com/jefer02/LobbyLink_backend/issues/39#issue-4577226613)** | Gestionar participaciones y equipos | Media
 
 
 
@@ -173,3 +173,21 @@ ID | Historia de Usuario | Prioridad
 - **Flujos Alternativos / Excepciones:**
     - Si el usuario invitado rechaza o ya está en el lobby, la invitación se actualiza o se cancela.
 - **Postcondiciones:** El usuario invitado se une al lobby y puede ser asignado a un equipo.
+
+##  Diagramas
+
+### Vista de contexto
+<img width="1356" height="515" alt="Captura de pantalla 2026-06-02 233825" src="https://github.com/user-attachments/assets/e250639b-73d4-420e-9dee-c024411fb8ef" />
+
+### Vista funcional
+<img width="1508" height="827" alt="Captura de pantalla 2026-06-02 233443" src="https://github.com/user-attachments/assets/77b4b64c-5b8e-476e-94a7-c5eee22dd367" />
+
+###Vista Lógica
+<img width="1489" height="807" alt="Captura de pantalla 2026-06-02 233652" src="https://github.com/user-attachments/assets/38df0057-b750-4677-8ba2-08c54658e2fe" />
+
+###Vista de desarrollo
+<img width="4469" height="1256" alt="Vista de desarrollo " src="https://github.com/user-attachments/assets/df944fa1-8c05-4186-8854-bd06b8e18c7a" />
+
+###Vista de despliegue
+<img width="1137" height="754" alt="Captura de pantalla 2026-06-02 233907" src="https://github.com/user-attachments/assets/4b17f574-8520-4ee3-a8f8-bbf5481d82c2" />
+
