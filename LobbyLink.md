@@ -63,7 +63,7 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 
 ID | Historia de Usuario | Prioridad
 -- | -- | --
-**[HU01] | Registro de nuevo usuario | Alta
+|**[HU01] | Registro de nuevo usuario | Alta
 **[HU01]  | Inicio de sesión y obtención de token JWT | Alta
 **[HU01]  | Publicar un nuevo lobby | Alta
 **[HU01] | Listar y filtrar lobbies disponibles | Alta
