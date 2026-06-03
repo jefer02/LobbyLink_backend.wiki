@@ -68,58 +68,95 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 | **[HU09]()** | Marcar partida como completada |
 ---
 
-##  Casos de Uso Estructurales
+##  Casos de Uso 
 
-### Caso de Uso 1: Crear Lobby
-* **Actor:** Usuario Autenticado.
-* **Precondiciones:** El usuario envía un token JWT válido en la cabecera HTTP de autorización.
-* **Flujo Principal:**
-  1. El usuario envía un POST a `/api/lobbies` con el payload de datos.
-  2. El sistema valida la integridad de los campos enviados.
-  3. El sistema extrae el ID del usuario desde el JWT.
-  4. El sistema persiste el documento en MongoDB, asignando al usuario como `creatorId` y agregándolo a la lista de participantes. El estado se inicializa en `PUBLISHED`.
-  5. Se retorna código `201 Created` con la estructura del lobby generado.
-* **Excepciones:** Si el payload incumple reglas (ej. cupos menores a 2), se retorna error `400 Bad Request`.
+
+
+### Caso de Uso 1: Crear un Lobby
+
+- **Actor:** Jugador Autenticado
+- **Precondiciones:** El usuario ha iniciado sesión en la plataforma.
+- **Flujo Principal:**
+    1. El jugador selecciona la opción de crear un nuevo lobby.
+    2. El sistema muestra un formulario con los campos requeridos (título, videojuego, fecha y hora, cupos máximos y enlace de comunicación privado).
+    3. El jugador completa la información y confirma la publicación.
+    4. El sistema registra el lobby con el jugador como creador y participante inicial.
+    5. El lobby aparece en la lista de lobbies activos.
+- **Flujos Alternativos / Excepciones:**
+    - Si algún campo obligatorio está incompleto o inválido, el sistema muestra un mensaje de error y no permite la creación.
+- **Postcondiciones:** El lobby queda publicado en estado **PUBLISHED** y el creador puede ver el enlace privado.
 
 ### Caso de Uso 2: Unirse a un Lobby
-* **Actor:** Usuario Autenticado.
-* **Precondiciones:** El lobby solicitado existe en la base de datos y su estado es `PUBLISHED`.
-* **Flujo Principal:**
-  1. El usuario envía una petición POST a `/api/lobbies/{id}/join`.
-  2. El sistema verifica que la longitud del arreglo de participantes sea menor que `maxPlayers`.
-  3. El sistema valida que el usuario no se encuentre previamente en la lista de inscritos.
-  4. Se ejecuta una operación atómica (equivalente a `$push`) para añadir el ID del usuario al arreglo.
-  5. Si con esta operación los participantes igualan el límite de cupos, el sistema muta automáticamente el estado del lobby a `FULL`.
-  6. Se retorna código `200 OK`.
-* **Excepciones:** Si el lobby alcanzó su límite o no está en `PUBLISHED`, se responde con `400 Bad Request`. Si el usuario ya pertenece al lobby, se responde con `409 Conflict`.
+
+- **Actor:** Jugador Autenticado
+- **Precondiciones:** Existe al menos un lobby en estado activo con cupos disponibles.
+- **Flujo Principal:**
+    1. El jugador visualiza la lista de lobbies disponibles.
+    2. Selecciona un lobby y solicita unirse.
+    3. El sistema verifica que haya cupos y que el lobby esté activo.
+    4. El jugador es añadido como participante.
+    5. El sistema actualiza el estado del lobby si se alcanzó la capacidad máxima.
+- **Flujos Alternativos / Excepciones:**
+    - Si no hay cupos o el lobby no está activo, el sistema muestra un mensaje claro de error.
+    - Si el jugador ya está inscrito, el sistema informa que ya pertenece al lobby.
+- **Postcondiciones:** El jugador forma parte del lobby y puede ver el enlace privado de comunicación.
 
 ### Caso de Uso 3: Abandonar un Lobby
-* **Actor:** Usuario Autenticado (Participante).
-* **Precondiciones:** El usuario está inscrito en el lobby y el estado no es `COMPLETED` ni `CANCELLED`.
-* **Flujo Principal:**
-  1. El usuario envía una petición DELETE a `/api/lobbies/{id}/leave`.
-  2. El sistema ejecuta una operación atómica (equivalente a `$pull`) para remover al usuario del arreglo.
-  3. Si el estado actual del lobby era `FULL`, el sistema actualiza el estado retrocediéndolo a `PUBLISHED`.
-  4. Se retorna código `200 OK`.
-* **Excepciones:** Si el usuario no pertenece al lobby o si es el creador del mismo, se responde con `400 Bad Request`.
 
-### Caso de Uso 4: Listar y Ver Detalle de Lobby (Gestión de Privacidad)
-* **Actor:** Usuario Autenticado.
-* **Precondiciones:** El usuario posee un JWT válido.
-* **Flujo Principal:**
-  1. El usuario solicita ver un lobby específico mediante un GET a `/api/lobbies/{id}`.
-  2. El sistema compara el ID del usuario extraído del JWT contra el `creatorId` y la lista de participantes del documento.
-  3. Si el usuario es el creador o un participante, el sistema mapea la entidad a un `LobbyDetailDTO`, incluyendo el enlace privado de comunicación.
-  4. Si el usuario NO pertenece a la sala, el sistema mapea la entidad a un `LobbySummaryDTO`, omitiendo por completo el enlace privado.
-  5. Se retorna código `200 OK` con el DTO correspondiente.
-* **Excepciones:** Si el ID del lobby no existe, se retorna `404 Not Found`.
+- **Actor:** Participante de un Lobby
+- **Precondiciones:** El jugador está inscrito en un lobby que no ha sido cancelado ni completado.
+- **Flujo Principal:**
+    1. El jugador selecciona la opción de abandonar el lobby.
+    2. El sistema verifica que no sea el creador (el creador debe cancelar).
+    3. El jugador es removido de la lista de participantes.
+    4. El sistema actualiza el estado del lobby si era FULL (vuelve a PUBLISHED).
+- **Flujos Alternativos / Excepciones:**
+    - Si el jugador es el creador, el sistema le indica que debe cancelar el lobby en lugar de abandonarlo.
+- **Postcondiciones:** Se libera el cupo y el lobby vuelve a estar disponible para otros jugadores.
 
-### Caso de Uso 5: Cancelar o Finalizar Lobby
-* **Actor:** Creador del Lobby.
-* **Precondiciones:** El lobby está registrado y su estado actual es `PUBLISHED` o `FULL`.
-* **Flujo Principal:**
-  1. El usuario envía una petición PUT a `/api/lobbies/{id}/cancel` (o `/api/lobbies/{id}/complete`).
-  2. El sistema valida que el ID del usuario extraído de las claims del JWT **coincida exactamente** con el atributo `creatorId` del documento.
-  3. Se actualiza el estado a `CANCELLED` (o `COMPLETED`).
-  4. Se retorna código `200 OK`.
-* **Excepciones:** Si el `userId` extraído del JWT no coincide con el `creatorId`, el sistema aborta la operación retornando un error `403 Forbidden`.
+### Caso de Uso 4: Ver Detalle de un Lobby (Gestión de Privacidad)
+
+- **Actor:** Jugador Autenticado
+- **Precondiciones:** El jugador ha iniciado sesión.
+- **Flujo Principal:**
+    1. El jugador selecciona un lobby de la lista.
+    2. El sistema muestra la información resumida del lobby.
+    3. Si el jugador es el creador o participante, el sistema muestra adicionalmente el enlace privado de comunicación.
+- **Flujos Alternativos / Excepciones:**
+    - Si el jugador no pertenece al lobby, solo ve la información pública (sin el enlace privado).
+- **Postcondiciones:** El jugador obtiene la información adecuada según su rol en el lobby.
+
+### Caso de Uso 5: Cancelar o Finalizar un Lobby
+
+- **Actor:** Creador del Lobby
+- **Precondiciones:** El lobby existe y está en estado PUBLISHED o FULL.
+- **Flujo Principal:**
+    1. El creador selecciona la opción de cancelar o marcar como completado.
+    2. El sistema verifica que sea el creador.
+    3. El estado del lobby cambia a CANCELLED o COMPLETED.
+    4. Se envían notificaciones a los participantes.
+- **Flujos Alternativos / Excepciones:**
+    - Si otro usuario intenta la acción, el sistema deniega el acceso.
+- **Postcondiciones:** El lobby deja de estar activo y los participantes son notificados.
+
+### Caso de Uso 6: Gestionar Catálogo de Videojuegos
+
+- **Actor:** Usuario Autenticado
+- **Precondiciones:** El usuario tiene permisos para gestionar el catálogo.
+- **Flujo Principal:**
+    1. El usuario accede a la sección de videojuegos.
+    2. Puede agregar un nuevo videojuego (nombre, género, plataforma).
+    3. Puede consultar la lista completa de videojuegos disponibles.
+- **Postcondiciones:** Los videojuegos están disponibles para asociarlos al crear lobbies.
+
+### Caso de Uso 7: Enviar Invitación y Gestionar Participación
+
+- **Actor:** Creador o Participante de un Lobby
+- **Precondiciones:** El jugador está dentro de un lobby y hay otros usuarios en la plataforma.
+- **Flujo Principal:**
+    1. El jugador selecciona a otro usuario y envía una invitación.
+    2. El usuario invitado recibe la invitación.
+    3. Al aceptar, se crea la participación y se puede asignar a un equipo dentro del lobby.
+- **Flujos Alternativos / Excepciones:**
+    - Si el usuario invitado rechaza o ya está en el lobby, la invitación se actualiza o se cancela.
+- **Postcondiciones:** El usuario invitado se une al lobby y puede ser asignado a un equipo.
