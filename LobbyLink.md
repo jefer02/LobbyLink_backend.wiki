@@ -50,28 +50,36 @@ Las funcionalidades principales que delimitan este producto de software incluyen
 | :--- | :--- |
 | **[RNF01](https://github.com/jefer02/LobbyLink_backend/issues/14#issue-4537227965)** | Backend |
 | **[RNF02](https://github.com/jefer02/LobbyLink_backend/issues/15#issue-4537246007)** | Base de Datos |
-| **[RNF03](https://github.com/jefer02/LobbyLink_backend/issues/16#issue-4537250362)** | Arquitectura Clean |
-| **[RNF04](https://github.com/jefer02/LobbyLink_backend/issues/17#issue-4537253705)** | Seguridad y Cifrado |
-| **[RNF05](https://github.com/jefer02/LobbyLink_backend/issues/18#issue-4537257664)** | Documentación API |
-| **[RNF06](https://github.com/jefer02/LobbyLink_backend/issues/19#issue-4537262397)** | Validación de Datos |
-| **[RNF07](https://github.com/jefer02/LobbyLink_backend/issues/20#issue-4537301471)** | Manejo Global de Excepciones |
-| **[RNF08](https://github.com/jefer02/LobbyLink_backend/issues/21#issue-4537303778)** | Performance e Indexación |
+| **[RNF03](https://github.com/jefer02/LobbyLink_backend/issues/16#issue-4537250362)** | documentación |
+| **[RNF04](https://github.com/jefer02/LobbyLink_backend/issues/17#issue-4537253705)** | funciona en diferentes navegadores |
+| **[RNF05](https://github.com/jefer02/LobbyLink_backend/issues/18#issue-4537257664)** | ver enlace  |
+| **[RNF06](https://github.com/jefer02/LobbyLink_backend/issues/19#issue-4537262397)** |  fácil de usar |
+| **[RNF07](https://github.com/jefer02/LobbyLink_backend/issues/20#issue-4537301471)** | Codigo organizado |
+
 ---
 
 ##  Historias de Usuario Principales
 
-| ID | Historia de Usuario |
-| :--- | :--- |
-| **[HU01]()** | Registro como usuario nuevo |
-| **[HU02]()** | Iniciar sesión y obtener token |
-| **[HU03]()** | Publicar un lobby con datos |
-| **[HU04]()** | Ver y buscar en la lista de lobbies |
-| **[HU05]()** | Unirse a un lobby con cupos |
-| **[HU06]()** | Ver el enlace oculto de Discord |
-| **[HU07]()** | Abandonar un lobby inscrito |
-| **[HU08]()** | Cancelar mi propia sala |
-| **[HU09]()** | Marcar partida como completada |
----
+
+ID | Historia de Usuario | Prioridad
+-- | -- | --
+**[HU01] | Registro de nuevo usuario | Alta
+**[HU01]  | Inicio de sesión y obtención de token JWT | Alta
+**[HU01]  | Publicar un nuevo lobby | Alta
+**[HU01] | Listar y filtrar lobbies disponibles | Alta
+**[HU01] | Unirse a un lobby | Alta
+**[HU01]  | Ver enlace privado del lobby | Alta
+**[HU01]  | Abandonar un lobby | Media
+**[HU01]  | Cancelar un lobby (creador) | Alta
+**[HU01] | Marcar lobby como completado (creador) | Media
+**[HU01]  | Actualizar perfil de usuario (gamertag) | Baja
+**[HU01]  | Consultar notificaciones in-app | Baja
+**[HU01]  | Gestionar catálogo de videojuegos | Media
+**[HU01]  | Enviar invitación a lobby | Media
+**[HU01]  | Gestionar participaciones y equipos | Media
+
+
+
 
 ##  Casos de Uso 
 
